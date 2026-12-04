@@ -44,7 +44,7 @@ function alignDnsToSingbox(config) {
   // fallback 的并发查询与污染纠错机制已属多余，且是解析不确定性的主要来源。
   config.dns.fallback = [];
   config.dns['fallback-filter'] = { geoip: false };
-
+  console.log("!!! DNS 修改结果: fallback = ", JSON.stringify(config.dns.fallback), " nameserver = ", JSON.stringify(config.dns.nameserver));
   return config;
 }
 
