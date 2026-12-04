@@ -3,45 +3,47 @@
 // 注意：不要定义 main 函数，否则会与远程脚本冲突（build.js 会报错）
 
 function alignDnsToSingbox(config) {
-  // ===== DNS 对齐逻辑（源自 Sing-box realip 方案的思路） =====
   config.dns = config.dns || {};
 
-  // 国内 DNS：直连使用，快且准
-  const CN_DNS = ['114.114.114.114', '223.5.5.5'];
+  // ===== 国内 DNS：全面接管为腾讯 Public DNS（IPv4 + IPv6） =====
+  // 官方免费版地址：
+  // IPv4: 119.29.29.29
+  // IPv6: 2402:4e00:: 和 2402:4e00:1::
+  // DoH : https://doh.pub/dns-query
+  // DoT : dot.pub
+  const CN_DNS = [
+    '119.29.29.29',
+    '2402:4e00::',
+    '2402:4e00:1::',
+    'https://doh.pub/dns-query'
+  ];
 
-  // 国外 DNS：干净、无污染，但必须经代理访问
+  // 国外 DNS：保持不变（经代理隧道解析）
   const TRUST_DNS = [
     'https://1.1.1.1/dns-query',
     'https://dns.google/dns-query',
     'tls://8.8.8.8:853'
   ];
 
-  // 1. 保持 fake-ip 模式（不切换到 realip，避免兼容性问题）
   config.dns['enhanced-mode'] = 'fake-ip';
-
-  // 2. 核心改动：DNS 连接本身遵循规则分流
-  //    发往 TRUST_DNS 的查询会走代理隧道，避免直连被阻断
   config.dns['respect-rules'] = true;
 
-  // 3. 默认 nameserver 使用国内 DNS（保守策略）
+  // 默认 nameserver 也全部使用腾讯 DNS
   config.dns.nameserver = [...CN_DNS];
 
-  // 4. 按 geosite 分流（核心策略）
   const policy = config.dns['nameserver-policy'] || {};
   policy['geosite:cn'] = [...CN_DNS];
   policy['geosite:geolocation-!cn'] = [...TRUST_DNS];
   config.dns['nameserver-policy'] = policy;
 
-  // 5. 节点域名解析必须走国内直连，打破循环依赖
+  // 节点域名解析同样走腾讯 DNS，打破循环依赖
   config.dns['proxy-server-nameserver'] = [...CN_DNS];
 
-  // 6. 关闭 fallback 并发查询，交由 policy 精准分流
+  // ===== 核心改动：彻底清空 fallback =====
+  // 在 nameserver-policy 已经按 geosite 精准分流的前提下，
+  // fallback 的并发查询与污染纠错机制已属多余，且是解析不确定性的主要来源。
   config.dns.fallback = [];
   config.dns['fallback-filter'] = { geoip: false };
-
-  // 7. 保留原有的 fake-ip-filter（不覆盖，仅确保其存在）
-  //    原配置中的 fake-ip-filter 仍然有效，用于避开 NTP/STUN/流媒体等
-  //    此处不做修改。
 
   return config;
 }
