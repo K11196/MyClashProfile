@@ -1,6 +1,6 @@
 // ============================================================
 // 自动生成文件，请勿手动修改
-// 生成时间: 2026-12-04T09:51:07.906Z
+// 生成时间: 2026-12-04T10:16:25.888Z
 // 上游脚本: https://raw.githubusercontent.com/AIsouler/MyClash/main/Script/mihomoScript.js
 // 自定义脚本: MyCustomizations.js
 // ============================================================
@@ -2327,7 +2327,7 @@ function alignDnsToSingbox(config) {
   // fallback 的并发查询与污染纠错机制已属多余，且是解析不确定性的主要来源。
   config.dns.fallback = [];
   config.dns['fallback-filter'] = { geoip: false };
-
+  console.log("!!! DNS 修改结果: fallback = ", JSON.stringify(config.dns.fallback), " nameserver = ", JSON.stringify(config.dns.nameserver));
   return config;
 }
 
