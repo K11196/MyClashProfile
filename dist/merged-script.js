@@ -1,6 +1,6 @@
 // ============================================================
 // 自动生成文件，请勿手动修改
-// 生成时间: 2026-12-14T11:07:11.544Z
+// 生成时间: 2026-12-15T17:09:13.495Z
 // 上游脚本: https://raw.githubusercontent.com/AIsouler/MyClash/main/Script/mihomoScript.js
 // 自定义脚本: MyCustomizations.js
 // ============================================================
@@ -1019,7 +1019,7 @@ function createRegionGroup(name, icon, proxies) {
         ...selectBaseOption,
         name,
         icon,
-        proxies: [...proxies, urlTestName],
+        proxies: [urlTestName, ...proxies],
         hidden: hideManualSelectGroupEnabled,
       },
       {
