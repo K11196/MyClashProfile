@@ -1,6 +1,6 @@
 // ============================================================
 // 自动生成文件，请勿手动修改
-// 生成时间: 2026-12-21T02:47:43.671Z
+// 生成时间: 2026-12-22T04:28:26.112Z
 // 上游脚本: https://raw.githubusercontent.com/AIsouler/MyClash/main/Script/mihomoScript.js
 // 自定义脚本: MyCustomizations.js
 // ============================================================
@@ -93,9 +93,6 @@ const prefixRules = [
   'RULE-SET,nvidia_cn,直连',
   'RULE-SET,apple_cn,直连',
   'RULE-SET,microsoft_cn,直连',
-  'DOMAIN,fsend.cn,直连',
-  'DOMAIN,international-gfe.download.nvidia.com,直连',
-  'DOMAIN-SUFFIX,ctaiot.com,直连',
 ];
 
 // 此处添加自定义节点，填入下方[]内（可选，留空则不生成“自建节点”策略组）
